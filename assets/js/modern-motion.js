@@ -1,14 +1,13 @@
-/* GSAP (ScrollTrigger) + Motion (Framer's engine) choreography. */
+/* GSAP + ScrollTrigger choreography (Motion/Framer was dropped: GSAP covers springs, in-view and page transitions). */
 (() => {
   'use strict';
-  const { gsap, ScrollTrigger, Motion } = window;
-  if (!gsap || !Motion) return;
+  const { gsap, ScrollTrigger } = window;
+  if (!gsap || !ScrollTrigger) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('mp-gsap');
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const { animate, inView, stagger } = Motion;
 
   /* ---------- Hero intro + scroll-scrubbed exit ---------- */
   const hero = document.querySelector('.portfolio-hero');
@@ -102,21 +101,29 @@
     card.addEventListener('pointerleave', () => { rx(0); ry(0); });
   });
 
-  /* ---------- Motion (Framer): spring feedback + page switch ---------- */
-  const spring = { type: 'spring', stiffness: 380, damping: 22 };
+  /* ---------- Spring feedback + page switch (GSAP) ---------- */
+  const spring = { duration: .45, ease: 'back.out(2.2)', overwrite: 'auto' };
   if (fine) $$('.hero-btn, .navbar-link, [data-filter-btn], .theme-toggle-btn, .form-btn').forEach(el => {
-    el.addEventListener('pointerenter', () => animate(el, { scale: 1.06 }, spring));
-    el.addEventListener('pointerleave', () => animate(el, { scale: 1 }, spring));
-    el.addEventListener('pointerdown', () => animate(el, { scale: .95 }, spring));
-    el.addEventListener('pointerup', () => animate(el, { scale: 1.06 }, spring));
+    el.addEventListener('pointerenter', () => gsap.to(el, { scale: 1.06, ...spring }));
+    el.addEventListener('pointerleave', () => gsap.to(el, { scale: 1, ...spring }));
+    el.addEventListener('pointerdown', () => gsap.to(el, { scale: .95, ...spring }));
+    el.addEventListener('pointerup', () => gsap.to(el, { scale: 1.06, ...spring }));
   });
-  inView('.section-kicker', ({ target }) => { animate(target, { opacity: [0, 1], x: [-24, 0] }, { duration: .7, easing: [.22, 1, .36, 1] }); }, { margin: '0px 0px -10% 0px' });
+  /* section kickers slide in when they first scroll into view (IntersectionObserver also waits for hidden tabs to be shown) */
+  const kickerIO = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    kickerIO.unobserve(target);
+    gsap.fromTo(target, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .7, ease: 'power3.out' });
+  }), { rootMargin: '0px 0px -10% 0px' });
+  $$('.section-kicker').forEach(el => kickerIO.observe(el));
   document.addEventListener('click', e => {
     if (!e.target.closest('[data-nav-link],[data-jump-page]')) return;
     setTimeout(() => {
       const page = document.querySelector('article.active');
-      if (page) animate(page, { opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'], y: [18, 0] }, { duration: .55, easing: [.22, 1, .36, 1] });
-      if (page) animate(page.querySelectorAll('header, .portfolio-hero, .timeline, .featured-work, .mapbox'), { opacity: [0, 1], y: [28, 0] }, { delay: stagger(.08), type: 'spring', stiffness: 120, damping: 18 });
+      if (page) {
+        gsap.fromTo(page, { opacity: 0, filter: 'blur(6px)', y: 18 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: .55, ease: 'power3.out' });
+        gsap.fromTo(page.querySelectorAll('header, .portfolio-hero, .timeline, .featured-work, .mapbox'), { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .08 });
+      }
       arm(); counters(); ScrollTrigger.refresh();
     }, 80);
   });

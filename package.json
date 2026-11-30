@@ -1,0 +1,12 @@
+{
+  "name": "online-portfolio",
+  "private": true,
+  "description": "Static portfolio site. `npm run build` regenerates assets/js/app.min.js and assets/css/bundle.min.css.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "ionicons": "5.5.2"
+  }
+}
