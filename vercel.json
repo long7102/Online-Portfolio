@@ -1,4 +1,7 @@
 {
+  "buildCommand": "echo 'Static site: assets are built locally with npm run build and committed'",
+  "installCommand": "echo 'No install needed'",
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/assets/((?!cv/).*)",
