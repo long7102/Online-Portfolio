@@ -135,3 +135,10 @@ body.light-mode .cta.alt{color:#1d1b16}
 body.light-mode .case-plan{background:linear-gradient(145deg,#fff3d6,#fffaf0);border-color:rgba(176,128,34,.4)}
 body.light-mode .plan-stats div{background:#fff}
 body.light-mode .plan-bars i{background:linear-gradient(90deg,#b87800,rgba(184,120,0,.4))}
+
+/* Back-to-portfolio button: clear pill with border + gold tint instead of faint 12px text */
+.case-nav>a:not(.case-brand){display:inline-flex;align-items:center;gap:8px;padding:11px 20px;min-height:44px;border:1px solid rgba(239,201,104,.55);border-radius:999px;background:rgba(239,201,104,.14);color:#f7e3a8;font-size:14px;font-weight:800;letter-spacing:.01em;box-shadow:0 4px 18px rgba(239,201,104,.12);transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease}
+.case-nav>a:not(.case-brand):hover,.case-nav>a:not(.case-brand):focus-visible{background:#efc968;border-color:#efc968;color:#15120a;transform:translateX(-3px)}
+body.light-mode .case-nav>a:not(.case-brand){border-color:rgba(122,79,0,.5);background:rgba(240,162,47,.2);color:#5a3a00;box-shadow:none}
+body.light-mode .case-nav>a:not(.case-brand):hover,body.light-mode .case-nav>a:not(.case-brand):focus-visible{background:#7a4f00;border-color:#7a4f00;color:#fff}
+@media(max-width:560px){.case-nav>a:not(.case-brand){padding:9px 16px;font-size:13px}}

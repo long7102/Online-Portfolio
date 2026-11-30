@@ -319,3 +319,6 @@ p,li,.timeline-text,.blog-text,.service-item-text,.hero-summary,.project-result,
 
 /* CV dropdown opens upward: the hero clips (overflow:hidden) anything that hangs below the buttons */
 @media(min-width:768px){.about .cv-menu-list{top:auto!important;bottom:calc(100% + 10px)}}
+
+/* Floating nav (>=1024px) sits on top of the article: reserve space so headings like "Nội Dung Khác" are never covered */
+@media(min-width:1024px){.main-content article{padding-top:96px}}
