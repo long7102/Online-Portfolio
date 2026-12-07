@@ -40,7 +40,7 @@
     return a;
   };
   const remember = e => { const a = e.target.closest && e.target.closest('a.lang-toggle'); if (a) try { localStorage.setItem('mp-lang', a.getAttribute('data-lang')); } catch (_) {} };
-  document.addEventListener('auxclick', remember);
+  document.addEventListener('auxclick', e => { if (e.button === 1) remember(e); });
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a.lang-toggle'); if (!a) return;
     remember(e);

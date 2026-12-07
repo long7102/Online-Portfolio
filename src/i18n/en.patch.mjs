@@ -25,7 +25,7 @@ export function patchEn($, { vi, en }) {
   $('script[type="application/ld+json"]').each((_, el) => {
     try { const d = JSON.parse($(el).html()); const root = abs('/'); const deep = (o) => typeof o === 'string' ? (o === root ? abs('/en/') : o) : Array.isArray(o) ? o.map(deep) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deep(v)])) : o;
     if (d.author) d.author = deep(d.author); if (d.publisher) d.publisher = deep(d.publisher);
-    if (d.url) d.url = abs(en); if (d.inLanguage) d.inLanguage = 'en'; if (d.mainEntityOfPage) d.mainEntityOfPage = abs(en); $(el).html(JSON.stringify(d, null, 2)); } catch {}
+    if (d.url) d.url = abs(en); if (d.inLanguage) d.inLanguage = 'en'; if (d.mainEntityOfPage) d.mainEntityOfPage = abs(en); $(el).html(JSON.stringify(d, null, 2)); } catch (e) { throw new Error('en.patch: could not patch JSON-LD: ' + e.message); }
   });
   // remove the VI->EN auto redirect snippet (EN pages never redirect)
   $('script:not([src])').each((_, el) => { if (($(el).html() || '').includes("localStorage.getItem('mp-lang')")) $(el).remove(); });
