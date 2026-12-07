@@ -1,14 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vlong-online-portfolio.vercel.app/</loc><lastmod>2026-11-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/"/>
   </url>
-  <url><loc>https://vlong-online-portfolio.vercel.app/case-studies/highway-menswear.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://vlong-online-portfolio.vercel.app/case-studies/beatvn.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://vlong-online-portfolio.vercel.app/case-studies/p-global.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://vlong-online-portfolio.vercel.app/case-studies/minclue-fitness.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://vlong-online-portfolio.vercel.app/case-studies/busansan.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://vlong-online-portfolio.vercel.app/case-studies/nong-san-tuan-tu.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/case-studies/beatvn.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/beatvn.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/beatvn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/beatvn.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/case-studies/beatvn.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/beatvn.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/beatvn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/beatvn.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/case-studies/busansan.html</loc><lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/busansan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/busansan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/busansan.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/case-studies/busansan.html</loc><lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/busansan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/busansan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/busansan.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/case-studies/highway-menswear.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/highway-menswear.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/highway-menswear.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/highway-menswear.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/case-studies/highway-menswear.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/highway-menswear.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/highway-menswear.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/highway-menswear.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/case-studies/minclue-fitness.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/minclue-fitness.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/minclue-fitness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/minclue-fitness.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/case-studies/minclue-fitness.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/minclue-fitness.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/minclue-fitness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/minclue-fitness.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/case-studies/nong-san-tuan-tu.html</loc><lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/nong-san-tuan-tu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/nong-san-tuan-tu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/nong-san-tuan-tu.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/case-studies/nong-san-tuan-tu.html</loc><lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/nong-san-tuan-tu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/nong-san-tuan-tu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/nong-san-tuan-tu.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/case-studies/p-global.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/p-global.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/p-global.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/p-global.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/case-studies/p-global.html</loc><lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/case-studies/p-global.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/case-studies/p-global.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/case-studies/p-global.html"/>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/services/</loc><lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vlong-online-portfolio.vercel.app/en/case-studies/tuan-tu-b2b-content-pivot.html</loc><lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>

@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>try{if(localStorage.getItem('mp-lang')==='en'&&!/[?&]lang=vi/.test(location.search))location.replace('/en'+(location.pathname==='/'||location.pathname==='/index.html'?'/':location.pathname)+location.search+location.hash)}catch(e){}</script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#121214">
@@ -26,6 +27,7 @@
   <meta name="twitter:description" content="Chiến lược nội dung, storytelling, AI và các dự án truyền thông thực chiến.">
   <meta name="twitter:image" content="https://vlong-online-portfolio.vercel.app/assets/images/og-portfolio.jpg">
   <link rel="canonical" href="https://vlong-online-portfolio.vercel.app/">
+  <link rel="alternate" hreflang="vi" href="https://vlong-online-portfolio.vercel.app/"><link rel="alternate" hreflang="en" href="https://vlong-online-portfolio.vercel.app/en/"><link rel="alternate" hreflang="x-default" href="https://vlong-online-portfolio.vercel.app/">
   <title>Nguyễn Việt Long | Content Marketing Portfolio</title>
   <script type="application/ld+json">
     {
@@ -54,7 +56,7 @@
   <!--
     - custom css link (single minified bundle)
   -->
-  <link rel="stylesheet" href="./assets/css/bundle.min.css?v=45c71458">
+  <link rel="stylesheet" href="./assets/css/bundle.min.css?v=52226834">
   <link rel="stylesheet" href="./assets/css/viewer.css?v=20261113-1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="./assets/css/viewer.css?v=20261113-1"></noscript>
 
   <!--
@@ -103,6 +105,7 @@
     - #MAIN
   -->
 
+  <a class="lang-toggle lang-toggle--fab" href="/en/" hreflang="en" lang="en" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>EN</b></a>
   <main id="main-content">
 
     <!--
@@ -256,6 +259,9 @@
             <button class="theme-toggle-btn" type="button" id="theme-toggle" aria-label="Chuyển chế độ sáng tối">
               <ion-icon name="moon-outline" id="theme-icon"></ion-icon>
             </button>
+          </li>
+          <li class="navbar-item navbar-item--lang">
+            <a class="lang-toggle" href="/en/" hreflang="en" lang="en" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>EN</b></a>
           </li>
         </ul>
 
@@ -2120,7 +2126,7 @@
   <!--
     - custom js link
   -->
-  <script src="./assets/js/app.min.js?v=bf36ab9a" defer></script>
+  <script src="./assets/js/app.min.js?v=d993bff1" defer></script>
   <video id="global-fullscreen-video" style="display:none; width:100%; height:100%;" controls preload="none" playsinline></video>
   <footer class="main-footer">
     <div class="footer-container">
