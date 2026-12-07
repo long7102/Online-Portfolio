@@ -10,6 +10,11 @@ export function patchEn($, { vi, en }) {
   // English-only pages (services & rates) – reachable from the hero and the contact section
   const svcLink = (cls) => '<a class="hero-btn ' + cls + '" href="/en/services/"><ion-icon name="pricetags-outline"></ion-icon> Services &amp; rates</a>';
   $('.contact-cta-actions').prepend(svcLink('hero-btn-primary')).find('a.hero-btn-primary').not(':first').removeClass('hero-btn-primary').addClass('hero-btn-secondary');
+  // Content Marketing CV exists in English: EN pages link to it (the Marketing Executive CV is Vietnamese only)
+  const cvEn = '/assets/cv/nguyen-viet-long-content-marketing-en.pdf';
+  $('a[href*="content-marketing-v2.pdf"]').attr({ href: cvEn, download: 'Nguyen-Viet-Long-CV-Content-Marketing-EN.pdf' });
+  // the generic "Download CV" button in the contact section offered the Vietnamese CV: give EN visitors the English one
+  $('.contact-cta-actions a[href*="marketing-executive-v2.pdf"]').attr({ href: cvEn, download: 'Nguyen-Viet-Long-CV-Content-Marketing-EN.pdf' });
   // phone: +84 format everywhere
   $('a[href^="tel:"]').attr('href', 'tel:+84859802360');
   $('a.contact-link[href^="tel:"]').text('+84 859 802 360');
