@@ -23,7 +23,9 @@ export function patchEn($, { vi, en }) {
   $('meta[property="og:locale"]').attr('content', 'en_US');
   if (!$('meta[property="og:locale:alternate"]').length) $('meta[property="og:locale"]').after('<meta property="og:locale:alternate" content="vi_VN">');
   $('script[type="application/ld+json"]').each((_, el) => {
-    try { const d = JSON.parse($(el).html()); if (d.url) d.url = abs(en); if (d.inLanguage) d.inLanguage = 'en'; if (d.mainEntityOfPage) d.mainEntityOfPage = abs(en); $(el).html(JSON.stringify(d, null, 2)); } catch {}
+    try { const d = JSON.parse($(el).html()); const root = abs('/'); const swap = (o) => typeof o === 'string' ? (o === root ? abs('/en/') : o) : Array.isArray(o) ? o.map(swap) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'author' || k === 'publisher' ? swap(v) : v])) : o;
+    if (d.author) d.author = swap({ author: d.author }).author; if (d.publisher) d.publisher = swap({ publisher: d.publisher }).publisher;
+    if (d.url) d.url = abs(en); if (d.inLanguage) d.inLanguage = 'en'; if (d.mainEntityOfPage) d.mainEntityOfPage = abs(en); $(el).html(JSON.stringify(d, null, 2)); } catch {}
   });
   // remove the VI->EN auto redirect snippet (EN pages never redirect)
   $('script:not([src])').each((_, el) => { if (($(el).html() || '').includes("localStorage.getItem('mp-lang')")) $(el).remove(); });

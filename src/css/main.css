@@ -8401,5 +8401,5 @@ body.light-mode .lang-toggle{border-color:rgba(176,128,34,.4);background:rgba(25
 }
 @media(min-width:768px){.lang-toggle--float{display:inline-flex}}
 
-/* long button labels (English) must wrap inside the hero column instead of running into the cards */
-.about .hero-actions{flex-wrap:wrap;gap:12px}
+/* long English button labels must wrap inside the hero column instead of running into the cards (English page only) */
+html[lang=en] .about .hero-actions{flex-wrap:wrap}
