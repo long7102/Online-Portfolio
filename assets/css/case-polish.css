@@ -148,3 +148,4 @@ body.light-mode .case-nav>a.case-back:hover,body.light-mode .case-nav>a.case-bac
 /* Header bar spans the full viewport (no stray strip beside it); its content stays aligned with the 1140px content column */
 .case-nav{width:100%;margin:0;box-sizing:border-box;padding-inline:max(24px,calc((100% - 1140px)/2))}
 @media(max-width:640px){.case-nav{padding-inline:18px}}
+@media(max-width:560px){.case-brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.case-nav{gap:8px}.case-tools{gap:5px}.case-tools .lang-toggle{margin:0}}

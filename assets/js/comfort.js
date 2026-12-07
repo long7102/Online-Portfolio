@@ -26,6 +26,25 @@
     return b;
   };
 
+  /* EN / VI switch: static markup on the main page, injected on case pages. Keeps the hash, remembers the choice. */
+  const isEn = location.pathname.indexOf('/en/') === 0 || location.pathname === '/en';
+  const langLink = () => {
+    const a = document.createElement('a');
+    a.className = 'lang-toggle'; a.href = isEn ? '/' : '/en/'; a.setAttribute('data-lang', isEn ? 'vi' : 'en');
+    a.hreflang = isEn ? 'vi' : 'en'; a.lang = a.hreflang; a.title = a.ariaLabel = isEn ? 'Tiếng Việt' : 'English';
+    a.setAttribute('aria-label', a.title);
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>' + (isEn ? 'VI' : 'EN') + '</b>';
+    const path = location.pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/index\.html$/, '/') || '/';
+    a.setAttribute('href', isEn ? path : (path === '/' ? '/en/' : '/en' + path));
+    return a;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a.lang-toggle'); if (!a) return;
+    try { localStorage.setItem('mp-lang', a.getAttribute('data-lang')); } catch (_) {}
+    const base = a.getAttribute('href').split('#')[0].split('?')[0];
+    a.setAttribute('href', base + (a.getAttribute('data-lang') === 'vi' ? '?lang=vi' : '') + location.hash);
+  });
+
   const mount = () => {
     const theme = document.getElementById('theme-toggle');
     const caseTheme = document.querySelector('.mp-theme');
@@ -36,9 +55,9 @@
       theme.parentElement.after(li);
     } else if (caseTheme && !caseTheme.classList.contains('mp-theme--float')) {   // case pages: next to the switch in the top bar
       const grp = document.createElement('div'); grp.className = 'case-tools';
-      caseTheme.before(grp); grp.append(btn(), caseTheme);
+      caseTheme.before(grp); grp.append(langLink(), btn(), caseTheme);
     } else {                                              // pages without a bar: floating
-      const b = btn(); b.classList.add('calm-toggle--float'); document.body.append(b);
+      const b = btn(); b.classList.add('calm-toggle--float'); document.body.append(b); const l = langLink(); l.classList.add('lang-toggle--float'); document.body.append(l);
     }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

@@ -2,12 +2,17 @@
    - assets/js/app.min.js      <- one bundle of all first-party + vendor scripts used by index.html (order preserved)
    - assets/css/bundle.min.css <- minified from src/css/main.css (edit THAT file, never the .min.css)
    - updates ?v=<hash> cache-busters in index.html
+   - en/**.html, assets/js/app.en.min.js, assets/js/en/*.js <- English site generated from the Vietnamese pages + src/i18n/en.json
+   - sitemap.xml (vi + en with hreflang alternates)
    Case-study pages keep loading their own small scripts/styles from assets/. */
 import { transform } from 'esbuild';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { readdirSync, mkdirSync } from 'node:fs';
+import { loadHtml, translateHtmlDoc, translateJsLiterals, rewriteJsPaths, rewriteUrl, VI } from './i18n-lib.mjs';
+import { patchEn } from '../src/i18n/en.patch.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -42,24 +47,34 @@ function collectIcons() {
   return icons;
 }
 
+const dict = JSON.parse(read('src/i18n/en.json'));
+const misses = new Set();
+const onMiss = (m) => misses.add(typeof m === 'string' ? m : m.vi);
+const toEn = (code) => rewriteJsPaths(translateJsLiterals(code, dict, onMiss));
+const wrap = (path, code) => {
+  code = code.trim().replace(/;$/, '');
+  // Isolate each file like a separate <script>: own scope + an error in one file can't stop the rest.
+  const strict = /^(["'])use strict\1;?/.exec(code);
+  if (strict) code = code.slice(strict[0].length);
+  return `(function(){${strict ? '"use strict";' : ''}try{${code}\n}catch(e){console.error(${JSON.stringify('[app] ' + path)},e)}}).call(window);`;
+};
+const mini = async (src) => (await transform(src, { minify: true, charset: 'utf8', target: 'es2019', legalComments: 'none' })).code;
+
 async function buildJs() {
   const icons = collectIcons();
-  const parts = [];
+  const parts = [], partsEn = [];
   const iconSrc = read('scripts/ion-icon.js').replace('__ICONS__', JSON.stringify(icons));
   const jobs = [['scripts/ion-icon.js', false, iconSrc], ...SCRIPTS.map(([p, v]) => [p, v, read(p)])];
   for (const [path, vendor, src] of jobs) {
-    if (vendor) { parts.push(src.replace(/\/\/# sourceMappingURL=.*$/m, '')); continue; }
-    let { code } = await transform(src, { minify: true, target: 'es2019', legalComments: 'none' });
-    code = code.trim().replace(/;$/, '');
-    // Isolate each file like a separate <script>: own scope + an error in one file can't stop the rest.
-    const strict = /^(["'])use strict\1;?/.exec(code);
-    if (strict) code = code.slice(strict[0].length);
-    parts.push(`(function(){${strict ? '"use strict";' : ''}try{${code}\n}catch(e){console.error(${JSON.stringify('[app] ' + path)},e)}}).call(window);`);
+    if (vendor) { const v = src.replace(/\/\/# sourceMappingURL=.*$/m, ''); parts.push(v); partsEn.push(v); continue; }
+    const code = await mini(src);
+    parts.push(wrap(path, code)); partsEn.push(wrap(path, toEn(code)));
   }
-  const out = parts.join('\n;\n') + '\n';
+  const out = parts.join('\n;\n') + '\n', outEn = partsEn.join('\n;\n') + '\n';
   writeFileSync(join(root, 'assets/js/app.min.js'), out);
-  console.log(`app.min.js   ${(out.length / 1024).toFixed(1)} KB  (${Object.keys(icons).length} icons inlined)`);
-  return hash(out);
+  writeFileSync(join(root, 'assets/js/app.en.min.js'), outEn);
+  console.log(`app.min.js   ${(out.length / 1024).toFixed(1)} KB  (${Object.keys(icons).length} icons inlined) + app.en.min.js`);
+  return [hash(out), hash(outEn)];
 }
 
 /* ---------- CSS ---------- */
@@ -70,7 +85,59 @@ async function buildCss() {
   return hash(code);
 }
 
-const [jsHash, cssHash] = [await buildJs(), await buildCss()];
+const [[jsHash, jsEnHash], cssHash] = [await buildJs(), await buildCss()];
 let html = read('index.html');
 html = html.replace(/(app\.min\.js\?v=)[^"]*/, `$1${jsHash}`).replace(/(bundle\.min\.css\?v=)[^"]*/, `$1${cssHash}`);
 writeFileSync(join(root, 'index.html'), html);
+
+/* ---------- English site ---------- */
+const PAGES = ['index.html', ...readdirSync(join(root, 'case-studies')).filter((f) => f.endsWith('.html')).sort().map((f) => 'case-studies/' + f)];
+const enScriptHash = {};
+async function enScript(file) {            // classic <script src> of case pages -> translated, minified copy under assets/js/en/
+  const name = file.split('/').pop().split('?')[0];
+  if (!enScriptHash[name]) {
+    const src = join(root, 'assets/js', name);
+    if (!existsSync(src) || /\.min\.js$|vendor/.test(name)) return null;
+    const code = toEn(await mini(readFileSync(src, 'utf8')));
+    mkdirSync(join(root, 'assets/js/en'), { recursive: true });
+    writeFileSync(join(root, 'assets/js/en', name), code);
+    enScriptHash[name] = hash(code);
+  }
+  return `/assets/js/en/${name}?v=${enScriptHash[name]}`;
+}
+
+for (const page of PAGES) {
+  const viPath = page === 'index.html' ? '/' : '/' + page;
+  const enPath = page === 'index.html' ? '/en/' : '/en/' + page;
+  const $ = loadHtml(read(page));
+  translateHtmlDoc($, dict, onMiss);
+  // URLs: relative -> root-absolute pointing at the English pages / shared assets
+  const base = page === 'index.html' ? '/index.html' : '/' + page;
+  $('*').each((_, el) => {
+    for (const [a, v] of Object.entries(el.attribs || {})) {
+      if (a === 'srcset') el.attribs[a] = v.split(',').map((c) => { const [u, ...r] = c.trim().split(/\s+/); return [rewriteUrl(u, base), ...r].join(' '); }).join(', ');
+      else if (['href', 'src', 'poster', 'content', 'data-src', 'data-href', 'data-full', 'data-image'].includes(a) || /^data-/.test(a)) el.attribs[a] = rewriteUrl(v, base);
+      else if (a === 'style') el.attribs[a] = v.replace(/url\((['"]?)(\.\.?\/[^)'"]+)\1\)/g, (m, q, u) => `url(${q}${rewriteUrl(u, base)}${q})`);
+    }
+  });
+  $('style').each((_, el) => { const t = $(el).html(); if (t) $(el).html(t.replace(/url\((['"]?)(\.\.?\/[^)'"]+)\1\)/g, (m, q, u) => `url(${q}${rewriteUrl(u, base)}${q})`)); });
+  $('noscript').each((_, el) => { const t = $(el).html(); if (t && /\.\/assets\//.test(t)) $(el).html(t.replace(/(["'])(?:\.\.?\/)+assets\//g, '$1/assets/')); });
+  for (const el of $('script[src]').toArray()) {
+    const src = $(el).attr('src');
+    if (/app\.min\.js/.test(src)) $(el).attr('src', `/assets/js/app.en.min.js?v=${jsEnHash}`);
+    else if (!/^(https?:|\/_vercel|\/\/)/.test(src)) { const n = await enScript(src); if (n) $(el).attr('src', n); }
+  }
+  patchEn($, { vi: viPath, en: enPath });
+  const outFile = join(root, enPath.endsWith('/') ? enPath.slice(1) + 'index.html' : enPath.slice(1));
+  mkdirSync(dirname(outFile), { recursive: true });
+  writeFileSync(outFile, $.html());
+}
+if (misses.size) { console.error(`\n${misses.size} untranslated strings (add them to src/i18n/en.json):`); for (const m of [...misses].slice(0, 40)) console.error('  -', m.slice(0, 120)); process.exit(1); }
+console.log(`en/          ${PAGES.length} pages + ${Object.keys(enScriptHash).length} scripts`);
+
+/* ---------- sitemap ---------- */
+const ORIGIN = 'https://vlong-online-portfolio.vercel.app';
+const lastmod = Object.fromEntries([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const urls = PAGES.map((p) => [p === 'index.html' ? '/' : '/' + p, p === 'index.html' ? '/en/' : '/en/' + p, p === 'index.html' ? 1.0 : 0.8]);
+const entry = (loc, vi, en, pr) => `  <url>\n    <loc>${ORIGIN}${loc}</loc><lastmod>${lastmod[ORIGIN + vi] || lastmod[ORIGIN + '/']}</lastmod>\n    <changefreq>monthly</changefreq><priority>${pr.toFixed(1)}</priority>\n    <xhtml:link rel="alternate" hreflang="vi" href="${ORIGIN}${vi}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${vi}"/>\n  </url>`;
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.flatMap(([vi, en, pr]) => [entry(vi, vi, en, pr), entry(en, vi, en, pr - (pr === 1 ? 0.1 : 0.1))]).join('\n')}\n</urlset>\n`);
