@@ -28,6 +28,7 @@
 
   /* EN / VI switch: static markup on the main page, injected on case pages. Keeps the hash, remembers the choice. */
   const isEn = location.pathname.indexOf('/en/') === 0 || location.pathname === '/en';
+  const enOnly = document.documentElement.hasAttribute('data-en-only');
   const langLink = () => {
     const a = document.createElement('a');
     a.className = 'lang-toggle'; a.href = isEn ? '/' : '/en/'; a.setAttribute('data-lang', isEn ? 'vi' : 'en');
@@ -35,7 +36,7 @@
     a.setAttribute('aria-label', a.title);
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>' + (isEn ? 'VI' : 'EN') + '</b>';
     const path = location.pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/index\.html$/, '/') || '/';
-    a.setAttribute('href', isEn ? path : (path === '/' ? '/en/' : '/en' + path));
+    a.setAttribute('href', enOnly ? '/' : isEn ? path : (path === '/' ? '/en/' : '/en' + path));
     return a;
   };
   document.addEventListener('click', e => {

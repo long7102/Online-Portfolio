@@ -4,7 +4,7 @@
    src/i18n/en.json  ( { "<vietnamese>": "<english>" } ; value "=" means "keep as is", e.g. names ). */
 import * as cheerio from 'cheerio';
 
-export const VI = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+export const VI = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]|\b(?:xem|sau)\b/i; // + a few Vietnamese words that carry no diacritics
 export const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const INLINE_SKIP_ATTRS = new Set(['class', 'id', 'href', 'src', 'srcset', 'style', 'rel', 'type', 'name', 'lang', 'charset', 'property', 'http-equiv']);
 const ORIGIN = 'https://vlong-online-portfolio.vercel.app';

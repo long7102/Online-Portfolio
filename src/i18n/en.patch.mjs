@@ -7,6 +7,9 @@ export function patchEn($, { vi, en }) {
     a.attr({ href: vi + '?lang=vi', hreflang: 'vi', lang: 'vi', 'data-lang': 'vi', 'aria-label': 'Tiếng Việt', title: 'Tiếng Việt' });
     a.find('b').text('VI');
   });
+  // English-only pages (services & rates) – reachable from the hero and the contact section
+  const svcLink = (cls) => '<a class="hero-btn ' + cls + '" href="/en/services/"><ion-icon name="pricetags-outline"></ion-icon> Services &amp; rates</a>';
+  $('.contact-cta-actions').prepend(svcLink('hero-btn-primary')).find('a.hero-btn-primary').not(':first').removeClass('hero-btn-primary').addClass('hero-btn-secondary');
   // phone: +84 format everywhere
   $('a[href^="tel:"]').attr('href', 'tel:+84859802360');
   $('a.contact-link[href^="tel:"]').text('+84 859 802 360');
@@ -20,7 +23,7 @@ export function patchEn($, { vi, en }) {
   $('meta[property="og:locale"]').attr('content', 'en_US');
   if (!$('meta[property="og:locale:alternate"]').length) $('meta[property="og:locale"]').after('<meta property="og:locale:alternate" content="vi_VN">');
   $('script[type="application/ld+json"]').each((_, el) => {
-    try { const d = JSON.parse($(el).html()); if (d.url) d.url = abs(en); $(el).html(JSON.stringify(d, null, 2)); } catch {}
+    try { const d = JSON.parse($(el).html()); if (d.url) d.url = abs(en); if (d.inLanguage) d.inLanguage = 'en'; if (d.mainEntityOfPage) d.mainEntityOfPage = abs(en); $(el).html(JSON.stringify(d, null, 2)); } catch {}
   });
   // remove the VI->EN auto redirect snippet (EN pages never redirect)
   $('script:not([src])').each((_, el) => { if (($(el).html() || '').includes("localStorage.getItem('mp-lang')")) $(el).remove(); });
