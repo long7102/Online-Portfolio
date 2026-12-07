@@ -130,7 +130,7 @@ for (const page of PAGES) {
   patchEn($, { vi: viPath, en: enPath });
   const outFile = join(root, enPath.endsWith('/') ? enPath.slice(1) + 'index.html' : enPath.slice(1));
   mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, $.html());
+  writeFileSync(outFile, $.html().replace(/—/g, "-"));  // English pages use plain hyphens
 }
 /* English-only pages: src/en-only/*.html = <!--meta ...--> header + body; _head.html is the shared <head>/nav */
 const EN_ONLY = [];
