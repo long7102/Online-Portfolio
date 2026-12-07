@@ -8,6 +8,7 @@
 import { transform } from 'esbuild';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readdirSync, mkdirSync } from 'node:fs';
@@ -140,21 +141,25 @@ const EN_ONLY = [];
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.html') && !x.startsWith('_'))) {
     const src = readFileSync(join(dir, f), 'utf8');
     const meta = Object.fromEntries([...src.match(/<!--meta\n([\s\S]*?)-->/)[1].matchAll(/^(\w+): (.*)$/gm)].map((m) => [m[1], m[2].trim()]));
+    for (const k of ['title', 'description', 'path', 'og', 'lastmod']) if (!meta[k]) throw new Error(`src/en-only/${f}: missing "${k}:" in the <!--meta--> header`);
     const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': meta.path.includes('/services/') ? 'Service' : 'Article', name: meta.title, description: meta.description, inLanguage: 'en', url: ORIGIN + meta.path, provider: { '@type': 'Person', name: 'Nguyễn Việt Long', url: ORIGIN + '/en/' }, author: { '@type': 'Person', name: 'Nguyễn Việt Long', url: ORIGIN + '/en/' } }, null, 2);
-    let page = head.replace('{{jsonld}}', '<script type="application/ld+json">' + ld + '</script>') + src.replace(/<!--meta[\s\S]*?-->\s*/, '');
-    page = page.replace(/\{\{title\}\}/g, esc(meta.title)).replace(/\{\{description\}\}/g, esc(meta.description)).replace(/\{\{path\}\}/g, meta.path).replace(/\{\{og\}\}/g, meta.og).replace('{{cssv}}', cssv);
-    for (const m of [...page.matchAll(/\{\{script:([\w.-]+)\}\}/g)]) page = page.replace(m[0], await enScript(m[1]));
+    let page = head.replace('{{jsonld}}', () => '<script type="application/ld+json">' + ld + '</script>') + src.replace(/<!--meta[\s\S]*?-->\s*/, '');
+    page = page.replace(/\{\{title\}\}/g, () => esc(meta.title)).replace(/\{\{description\}\}/g, () => esc(meta.description)).replace(/\{\{path\}\}/g, () => meta.path).replace(/\{\{og\}\}/g, () => meta.og).replace('{{cssv}}', () => cssv);
+    for (const m of [...page.matchAll(/\{\{script:([\w.-]+)\}\}/g)]) { const u = await enScript(m[1]); page = page.replace(m[0], () => u); }
     const out = join(root, meta.path.endsWith('/') ? meta.path.slice(1) + 'index.html' : meta.path.slice(1));
     mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, page);
-    EN_ONLY.push(meta.path);
+    EN_ONLY.push([meta.path, meta.lastmod]);
   }
 }
 if (misses.size) { console.error(`\n${misses.size} untranslated strings (add them to src/i18n/en.json):`); for (const m of [...misses].slice(0, 40)) console.error('  -', m.slice(0, 120)); process.exit(1); }
 console.log(`en/          ${PAGES.length} pages + ${Object.keys(enScriptHash).length} scripts`);
 
 /* ---------- sitemap ---------- */
-const lastmod = Object.fromEntries([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const today = new Date().toISOString().slice(0, 10);
+const gitDate = (f) => { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: root }).toString().trim() || today; } catch { return today; } };
+const dictDate = gitDate('src/i18n/en.json');
+const lastmod = Object.fromEntries(PAGES.flatMap((p) => { const d = gitDate(p), v = p === 'index.html' ? '/' : '/' + p; return [[ORIGIN + v, d], [ORIGIN + (p === 'index.html' ? '/en/' : '/en/' + p), d > dictDate ? d : dictDate]]; }));
 const urls = PAGES.map((p) => [p === 'index.html' ? '/' : '/' + p, p === 'index.html' ? '/en/' : '/en/' + p, p === 'index.html' ? 1.0 : 0.8]);
-const entry = (loc, vi, en, pr) => `  <url>\n    <loc>${ORIGIN}${loc}</loc><lastmod>${lastmod[ORIGIN + vi] || lastmod[ORIGIN + '/']}</lastmod>\n    <changefreq>monthly</changefreq><priority>${pr.toFixed(1)}</priority>\n    <xhtml:link rel="alternate" hreflang="vi" href="${ORIGIN}${vi}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${vi}"/>\n  </url>`;
-writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.flatMap(([vi, en, pr]) => [entry(vi, vi, en, pr), entry(en, vi, en, pr - (pr === 1 ? 0.1 : 0.1))]).concat(EN_ONLY.map((p) => `  <url>\n    <loc>${ORIGIN}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n    <changefreq>monthly</changefreq><priority>0.7</priority>\n  </url>`)).join('\n')}\n</urlset>\n`);
+const entry = (loc, vi, en, pr) => `  <url>\n    <loc>${ORIGIN}${loc}</loc><lastmod>${lastmod[ORIGIN + loc]}</lastmod>\n    <changefreq>monthly</changefreq><priority>${pr.toFixed(1)}</priority>\n    <xhtml:link rel="alternate" hreflang="vi" href="${ORIGIN}${vi}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${vi}"/>\n  </url>`;
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.flatMap(([vi, en, pr]) => [entry(vi, vi, en, pr), entry(en, vi, en, pr - (pr === 1 ? 0.1 : 0.1))]).concat(EN_ONLY.map(([p, lm]) => `  <url>\n    <loc>${ORIGIN}${p}</loc><lastmod>${lm}</lastmod>\n    <changefreq>monthly</changefreq><priority>0.7</priority>\n  </url>`)).join('\n')}\n</urlset>\n`);

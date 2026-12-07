@@ -36,12 +36,14 @@
     a.setAttribute('aria-label', a.title);
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>' + (isEn ? 'VI' : 'EN') + '</b>';
     const path = location.pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/index\.html$/, '/') || '/';
-    a.setAttribute('href', enOnly ? '/' : isEn ? path : (path === '/' ? '/en/' : '/en' + path));
+    a.setAttribute('href', enOnly ? '/?lang=vi' : isEn ? path + '?lang=vi' : (path === '/' ? '/en/' : '/en' + path));
     return a;
   };
+  const remember = e => { const a = e.target.closest && e.target.closest('a.lang-toggle'); if (a) try { localStorage.setItem('mp-lang', a.getAttribute('data-lang')); } catch (_) {} };
+  document.addEventListener('auxclick', e => { if (e.button === 1) remember(e); });
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a.lang-toggle'); if (!a) return;
-    try { localStorage.setItem('mp-lang', a.getAttribute('data-lang')); } catch (_) {}
+    remember(e);
     const base = a.getAttribute('href').split('#')[0].split('?')[0];
     a.setAttribute('href', base + (a.getAttribute('data-lang') === 'vi' ? '?lang=vi' : '') + location.hash);
   });

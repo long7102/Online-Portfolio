@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <script>try{if(localStorage.getItem('mp-lang')==='en'&&!/[?&]lang=vi/.test(location.search))location.replace('/en'+(location.pathname==='/'||location.pathname==='/index.html'?'/':location.pathname)+location.search+location.hash)}catch(e){}</script>
+  <script>try{if(/[?&]lang=vi/.test(location.search))localStorage.setItem('mp-lang','vi');if(localStorage.getItem('mp-lang')==='en')location.replace('/en'+(location.pathname==='/'||location.pathname==='/index.html'?'/':location.pathname)+location.search+location.hash)}catch(e){}</script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#121214">
@@ -56,7 +56,7 @@
   <!--
     - custom css link (single minified bundle)
   -->
-  <link rel="stylesheet" href="./assets/css/bundle.min.css?v=52226834">
+  <link rel="stylesheet" href="./assets/css/bundle.min.css?v=e9827f3d">
   <link rel="stylesheet" href="./assets/css/viewer.css?v=20261113-1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="./assets/css/viewer.css?v=20261113-1"></noscript>
 
   <!--
@@ -2126,7 +2126,7 @@
   <!--
     - custom js link
   -->
-  <script src="./assets/js/app.min.js?v=d993bff1" defer></script>
+  <script src="./assets/js/app.min.js?v=d2cc0e77" defer></script>
   <video id="global-fullscreen-video" style="display:none; width:100%; height:100%;" controls preload="none" playsinline></video>
   <footer class="main-footer">
     <div class="footer-container">
