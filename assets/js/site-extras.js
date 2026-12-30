@@ -23,7 +23,7 @@
       index: Math.max(0, items.indexOf(me)),
       images: items.map(li => {
         const im = li.querySelector('.project-img img'), t = (li.querySelector('.project-title') || {}).textContent || '';
-        return { src: im.currentSrc || im.src, thumb: im.currentSrc || im.src, label: label(li), caption: t, alt: im.alt };
+        return { src: im.src, thumb: im.currentSrc || im.src, label: label(li), caption: t, alt: im.alt };
       }),
     });
   }, true);
