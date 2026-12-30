@@ -42,7 +42,7 @@
     hero.closest('.case-image').style.cursor = 'zoom-in';
     hero.closest('.case-image').addEventListener('click', () => {
       if (!window.MPViewer) return;
-      window.MPViewer.open({ kicker: (document.querySelector('.eyebrow') || {}).textContent || 'Case study', title: (document.querySelector('h1') || {}).textContent || '', images: [{ src: hero.currentSrc || hero.src, alt: hero.alt, caption: (document.querySelector('.case-image figcaption') || {}).textContent || '' }] });
+      window.MPViewer.open({ kicker: (document.querySelector('.eyebrow') || {}).textContent || 'Case study', title: (document.querySelector('h1') || {}).textContent || '', images: [{ src: hero.src, alt: hero.alt, caption: (document.querySelector('.case-image figcaption') || {}).textContent || '' }] });
     });
   }
 
